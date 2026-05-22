@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Networking | ALDiwan Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#9eb3d4;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#6f85a7; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+          <li><button class="btn btn-primary" onclick="location.href='signup.html'">Join</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" style="max-width:1280px;">
+    <div class="section-head" style="margin-top:10px;">
+      <div>
+        <h1>Networking Sessions</h1>
+        <p>Book CEOs, partners, mentors, or join curated roundtables.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="filterAvailability('Today')">Today</button>
+        <button class="btn" onclick="filterAvailability('Week')">This week</button>
+        <button class="btn btn-primary" onclick="openPanel('session-panel')">View availability</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="label">Verified leaders</div><div class="value">48</div></div>
+      <div class="stat-card"><div class="label">Avg response</div><div class="value">2.1 hrs</div></div>
+      <div class="stat-card"><div class="label">Open slots</div><div class="value">112</div></div>
+      <div class="stat-card"><div class="label">Roundtables this week</div><div class="value">6</div></div>
+    </div>
+
+    <div class="filter-row">
+      <div class="pill-nav" id="focus-pills"></div>
+      <select class="select" id="mentor-sort" onchange="renderMentors()">
+        <option value="soon">Sort: Next available</option>
+        <option value="alpha">Sort: A–Z</option>
+        <option value="sector">Sort: Sector</option>
+      </select>
+    </div>
+
+    <div class="card-grid" id="network-grid"></div>
+
+    <div class="section-head" style="margin-top:32px;">
+      <div>
+        <h2>Upcoming Roundtables</h2>
+        <p>Join themed sessions with multiple mentors and investors.</p>
+      </div>
+    </div>
+    <div class="event-grid" id="event-grid"></div>
+  </main>
+
+  <div class="panel" id="session-panel">
+    <button class="close" onclick="closePanel('session-panel')">✕</button>
+    <h3>Available Sessions</h3>
+    <p style="color:#9eb3d4;">Choose a slot and we’ll send a calendar invite with a secure link.</p>
+    <div id="session-slots" style="display:grid; gap:10px; margin-top:12px;"></div>
+    <div class="divider"></div>
+    <button class="btn btn-primary" style="width:100%;">Request a custom slot</button>
+  </div>
+
+  <script>
+    const focuses = ['All','Fintech','AI/Analytics','Supply Chain','Health','Real Estate'];
+    const focusWrap = document.getElementById('focus-pills');
+    focuses.forEach((f,i)=>{const pill=document.createElement('div'); pill.className='pill'+(i===0?' active':''); pill.textContent=f; pill.dataset.focus=f; pill.onclick=()=>{document.querySelectorAll('#focus-pills .pill').forEach(p=>p.classList.remove('active')); pill.classList.add('active'); renderMentors();}; focusWrap.appendChild(pill);});
+
+    const mentors = [
+      { name:'Leena Al-Faisal', title:'Partner, Falcon VC', focus:'Fintech', slots:['Mon 10:00','Tue 15:00','Thu 11:30'], next:'Mon 10:00', sector:'Fintech' },
+      { name:'Omar Haddad', title:'CEO, PortOne Logistics', focus:'Supply Chain', slots:['Wed 09:00','Wed 17:00','Fri 12:00'], next:'Wed 09:00', sector:'Supply Chain' },
+      { name:'Sara Al Mutairi', title:'Chief Product, Noor Health', focus:'Health • AI/Analytics', slots:['Tue 13:00','Thu 09:30','Sun 16:00'], next:'Tue 13:00', sector:'AI/Analytics' },
+      { name:'Yusuf Rahman', title:'Angel | ex-Mada', focus:'Payments • Compliance', slots:['Mon 18:00','Wed 12:00'], next:'Mon 18:00', sector:'Fintech' },
+      { name:'Aisha Al-Ghamdi', title:'VP Strategy, Neom', focus:'Real Estate • Infra', slots:['Thu 14:00','Sun 11:00'], next:'Thu 14:00', sector:'Real Estate' },
+      { name:'David Kim', title:'Partner, Horizon AI', focus:'AI/Analytics', slots:['Mon 09:00','Tue 18:00'], next:'Mon 09:00', sector:'AI/Analytics' }
+    ];
+
+    const events = [
+      { title:'GCC Fintech Roundtable', time:'Tue 12 Mar · 6:00 PM AST', seats:'8 seats', tags:['Fintech','Payments','Compliance'] },
+      { title:'AI in Healthcare Huddle', time:'Wed 13 Mar · 4:00 PM AST', seats:'10 seats', tags:['AI','Health','Data'] },
+      { title:'Logistics & Mobility Circle', time:'Thu 14 Mar · 5:30 PM AST', seats:'12 seats', tags:['Supply Chain','Mobility'] }
+    ];
+
+    function renderMentors(){
+      const focus = document.querySelector('#focus-pills .active').dataset.focus;
+      const sort = document.getElementById('mentor-sort').value;
+      let list = mentors.filter(m=> focus==='All' || m.focus.includes(focus));
+      if(sort==='alpha') list=list.sort((a,b)=>a.name.localeCompare(b.name));
+      if(sort==='sector') list=list.sort((a,b)=>a.sector.localeCompare(b.sector));
+      if(sort==='soon') list=list.sort((a,b)=>a.next.localeCompare(b.next));
+      const grid=document.getElementById('network-grid'); grid.innerHTML='';
+      list.forEach(m=>{
+        const card=document.createElement('div'); card.className='card';
+        card.innerHTML=`
+          <div class="badge">Verified</div>
+          <h3>${m.name}</h3>
+          <p style="color:#9eb3d4;">${m.title}</p>
+          <div class="tag-row"><span class="tag">${m.focus}</span></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            ${m.slots.map(s=>`<span class='chip' style="background:rgba(255,255,255,0.05);">${s}</span>`).join('')}
+          </div>
+          <button class="btn btn-primary" onclick="openPanel('session-panel')">Book session</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderEvents(){
+      const wrap=document.getElementById('event-grid'); wrap.innerHTML='';
+      events.forEach(ev=>{
+        const card=document.createElement('div'); card.className='event-card';
+        card.innerHTML=`<strong>${ev.title}</strong><div class="event-meta">${ev.time} · ${ev.seats}</div><div class="tag-row" style="margin-top:8px; gap:8px; flex-wrap:wrap;">${ev.tags.map(t=>`<span class='tag-chip'>${t}</span>`).join('')}</div><button class="btn" style="margin-top:10px;" onclick="openPanel('session-panel')">Join roundtable</button>`;
+        wrap.appendChild(card);
+      });
+    }
+
+    const slots = [
+      'Mon 10 Mar · 10:00 AST',
+      'Mon 10 Mar · 18:00 AST',
+      'Tue 11 Mar · 13:30 AST',
+      'Wed 12 Mar · 09:00 AST',
+      'Thu 13 Mar · 11:30 AST',
+      'Sun 16 Mar · 16:00 AST'
+    ];
+
+    function renderSlots() {
+      const wrap = document.getElementById('session-slots');
+      wrap.innerHTML = '';
+      slots.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = s + ' · Secure video';
+        wrap.appendChild(b);
+      });
+    }
+
+    function filterAvailability(range){ /* placeholder for later */ }
+    function openPanel(id) { document.getElementById(id).classList.add('active'); }
+    function closePanel(id) { document.getElementById(id).classList.remove('active'); }
+
+    renderMentors();
+    renderEvents();
+    renderSlots();
+
+    const themes = {
+      diwan: { name: 'Diwan Blue', values:{'--navy':'#0f2b54','--midnight':'#0a152a','--ink':'#07101f','--accent':'#1c4d8d','--accent-light':'#498bc4','--frost':'rgba(255,255,255,0.05)','--frost-strong':'rgba(255,255,255,0.1)','--stroke':'rgba(255,255,255,0.14)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)','--card-gradient':'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))','--badge-gradient':'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'}},
+      legacy: { name: 'Legacy Midnight', values:{'--navy':'#0b1d33','--midnight':'#0a0f1c','--ink':'#0c1524','--accent':'#0f8b4c','--accent-light':'#0c713c','--frost':'rgba(255,255,255,0.04)','--frost-strong':'rgba(255,255,255,0.08)','--stroke':'rgba(255,255,255,0.12)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)','--card-gradient':'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))','--badge-gradient':'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'}}
+    };
+    let themeOrder = ['diwan','legacy'];
+    let currentTheme = 'diwan';
+    function applyTheme(key) { const t = themes[key]; if (!t) return; Object.entries(t.values).forEach(([k, v]) => document.documentElement.style.setProperty(k, v)); currentTheme = key; const btn = document.getElementById('theme-btn'); if (btn) btn.textContent = t.name; }
+    function cycleTheme() { const idx = themeOrder.indexOf(currentTheme); const next = themeOrder[(idx + 1) % themeOrder.length]; applyTheme(next); }
+    applyTheme(currentTheme);
+  </script>
+</body>
+</html>

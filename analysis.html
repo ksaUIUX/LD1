@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis | ALDiwan Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#9eb3d4;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#6f85a7; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="discover.html">Marketplace</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" style="max-width:1280px;">
+    <section class="analysis-hero" style="margin-top:10px;">
+      <div class="panel-box">
+        <h2 style="margin:0 0 6px;">📊 Investment Analysis</h2>
+        <p class="muted">AI-powered analysis of key investment metrics</p>
+        <div class="bar-row"><span>Growth Potential</span><div class="bar-track"><div class="bar-fill" style="width:65%"></div><div class="bar-fill secondary" style="width:35%"></div></div><span>65%</span></div>
+        <div class="bar-row"><span>Market Position</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div><div class="bar-fill secondary" style="width:15%"></div></div><span>85%</span></div>
+        <div class="bar-row"><span>Financial Health</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div><div class="bar-fill secondary" style="width:10%"></div></div><span>90%</span></div>
+        <div class="bar-row"><span>Team Strength</span><div class="bar-track"><div the="bar-fill" style="width:80%"></div><div class="bar-fill secondary" style="width:20%"></div></div><span>80%</span></div>
+        <div class="bar-row"><span>Competitive Advantage</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div><div class="bar-fill secondary" style="width:25%"></div></div><span>75%</span></div>
+        <div class="bar-row"><span>Risk Score</span><div class="bar-track"><div class="bar-fill risk" style="width:25%"></div><div class="bar-fill secondary" style="width:75%"></div></div><span class="muted">25%</span></div>
+      </div>
+      <div class="panel-box metric-cards">
+        <h3 style="margin:0 0 8px;">⏱ Key Metrics</h3>
+        <div class="metric-card"><span>Revenue</span><span>$12.5M</span></div>
+        <div class="metric-card"><span>Employees</span><span>45</span></div>
+        <div class="metric-card"><span>Founded</span><span>2018</span></div>
+        <div class="metric-card"><span>Stage</span><span>Established</span></div>
+      </div>
+    </section>
+
+    <section class="analysis-hero" style="margin-top:16px; grid-template-columns:2fr 1fr;">
+      <div class="panel-box strengths">
+        <h3 style="color:#0f8b4c; margin:0 0 8px;">✔ Strengths</h3>
+        <div>Strong tenant relationships</div>
+        <div>Prime Manhattan location</div>
+        <div>Modern building infrastructure</div>
+      </div>
+      <div class="panel-box risks">
+        <h3 style="color:#c98700; margin:0 0 8px;">⚠ Risks</h3>
+        <div>Market volatility exposure</div>
+        <div>Single market concentration</div>
+      </div>
+      <div class="panel-box cta-stack">
+        <h3 style="margin:0 0 8px;">Interested in this opportunity?</h3>
+        <p class="muted" style="margin:0 0 10px;">Connect with the team to learn more about this investment.</p>
+        <button class="cta-wide" onclick="location.href='networking.html'">Schedule a Call</button>
+        <button class="btn" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(0,0,0,0.08);" onclick="location.href='signup.html'">Request More Info</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const themes = {
+      diwan:{name:'Diwan Blue',values:{'--navy':'#0f2b54','--midnight':'#0a152a','--ink':'#07101f','--accent':'#1c4d8d','--accent-light':'#498bc4','--frost':'rgba(255,255,255,0.05)','--frost-strong':'rgba(255,255,255,0.1)','--stroke':'rgba(255,255,255,0.14)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)','--card-gradient':'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))','--badge-gradient':'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'}},
+      legacy:{name:'Legacy Midnight',values:{'--navy':'#0b1d33','--midnight':'#0a0f1c','--ink':'#0c1524','--accent':'#0f8b4c','--accent-light':'#0c713c','--frost':'rgba(255,255,255,0.04)','--frost-strong':'rgba(255,255,255,0.08)','--stroke':'rgba(255,255,255,0.12)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)','--card-gradient':'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))','--badge-gradient':'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'}}
+}    };
+    let themeOrder=['diwan','legacy']; let currentTheme='diwan';
+    function applyTheme(k){const t=themes[k]; if(!t) return; Object.entries(t.values).forEach(([k,v])=>document.documentElement.style.setProperty(k,v)); const btn=document.getElementById('theme-btn'); if(btn) btn.textContent=t.name; currentTheme=k;}
+    function cycleTheme(){const idx=themeOrder.indexOf(currentTheme); const next=themeOrder[(idx+1)%themeOrder.length]; applyTheme(next);} applyTheme(currentTheme);
+  </script>
+</body>
+</html>

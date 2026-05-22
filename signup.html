@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | ALDiwan Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#9eb3d4;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#6f85a7; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+          <li><button class="btn btn-primary" onclick="location.href='signup.html'">Join</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="section-head" style="margin-top:10px;">
+      <div>
+        <h1>Join ALDiwan Capital</h1>
+        <p>Select your role and set your preferences.</p>
+      </div>
+      <div class="pill-nav" id="role-pills">
+        <div class="pill active" data-role="Founder">Founder</div>
+        <div class="pill" data-role="Investor">Investor</div>
+        <div class="pill" data-role="Mentor">Mentor</div>
+        <div class="pill" data-role="Executive">Executive</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <form class="card" id="signup-form">
+        <div class="badge" id="role-label">Founder setup</div>
+        <label>Full name <input required placeholder="Your name"></label>
+        <label>Email <input required type="email" placeholder="you@company.com"></label>
+        <label id="role-field-1-label">Startup name <input required placeholder="AlMadar Tech"></label>
+        <label id="role-field-2-label">Stage
+          <select id="role-field-2">
+            <option>Pre-Seed</option>
+            <option>Seed</option>
+            <option>Series A</option>
+            <option>Series B</option>
+          </select>
+        </label>
+        <label id="role-field-3-label">Capital sought (USD)
+          <input type="number" min="0" placeholder="1,500,000">
+        </label>
+        <label>Short bio / thesis
+          <textarea placeholder="Your thesis, expertise, or pitch angle"></textarea>
+        </label>
+        <button type="button" class="btn btn-primary">Request access</button>
+        <small style="color:#7f94b4;">We verify roles before granting data room access.</small>
+      </form>
+
+      <div class="card" style="gap:16px;">
+        <div class="badge">Why join</div>
+        <h3>Exclusive, data-forward, Saudi-led.</h3>
+        <p>We keep the circle intentionally small: curated mandates, trusted mentors, and KYC-backed investors. Your deck stays watermarked; every session runs on secure links.</p>
+        <div class="tag-row">
+          <span class="tag">Arabic & English</span>
+          <span class="tag">Local + GCC focus</span>
+          <span class="tag">Invite-only cohorts</span>
+        </div>
+        <div class="divider"></div>
+        <h4>House etiquette</h4>
+        <ul style="margin:0; padding-left:18px; color:#9eb3d4;">
+          <li>Signal interest with saves; founders see analytics.</li>
+          <li>Book time within local working hours by default.</li>
+          <li>Respect NDAs and watermarking—no screenshots shared publicly.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const roleMap = {
+      'Founder': ['Startup name', 'Stage', 'Capital sought (USD)'],
+      'Investor': ['Firm / Family Office', 'Check size range', 'Sector focus'],
+      'Mentor': ['Company', 'Expertise', 'Availability per week'],
+      'Executive': ['Company', 'Title', 'Availability per week']
+    };
+    document.getElementById('role-pills').addEventListener('click', (e)=>{
+      if (!e.target.classList.contains('pill')) return;
+      [...document.querySelectorAll('#role-pills .pill')].forEach(p=>p.classList.remove('active'));
+      e.target.classList.add('active');
+      const role = e.target.dataset.role;
+      const [f1,f2,f3] = roleMap[role];
+      document.getElementById('role-label').textContent = role + ' setup';
+      document.getElementById('role-field-1-label').innerHTML = f1 + ' <input required placeholder="">';
+      document.getElementById('role-field-2-label').innerHTML = f2 + ' <input required placeholder="">';
+      document.getElementById('role-field-3-label').innerHTML = f3 + ' <input required placeholder="">';
+    });
+
+    // THEME SWITCHER
+    const themes = {
+      diwan: {
+        name: 'Diwan Blue',
+        values: {
+          '--navy': '#0f2b54',
+          '--midnight': '#0a152a',
+          '--ink': '#07101f',
+          '--accent': '#1c4d8d',
+          '--accent-light': '#498bc4',
+          '--frost': 'rgba(255,255,255,0.05)',
+          '--frost-strong': 'rgba(255,255,255,0.1)',
+          '--stroke': 'rgba(255,255,255,0.14)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))',
+          '--badge-gradient': 'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'
+        }
+      },
+      legacy: {
+        name: 'Legacy Midnight',
+        values: {
+          '--navy': '#0b1d33',
+          '--midnight': '#0a0f1c',
+          '--ink': '#0c1524',
+          '--accent': '#0f8b4c',
+          '--accent-light': '#0c713c',
+          '--frost': 'rgba(255,255,255,0.04)',
+          '--frost-strong': 'rgba(255,255,255,0.08)',
+          '--stroke': 'rgba(255,255,255,0.12)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))',
+          '--badge-gradient': 'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'
+        }
+      }    };
+    let themeOrder = ['diwan', 'legacy'];
+    let currentTheme = 'diwan';
+    function applyTheme(key) {
+      const t = themes[key];
+      if (!t) return;
+      Object.entries(t.values).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      currentTheme = key;
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = t.name;
+    }
+    function cycleTheme() {
+      const idx = themeOrder.indexOf(currentTheme);
+      const next = themeOrder[(idx + 1) % themeOrder.length];
+      applyTheme(next);
+    }
+    applyTheme(currentTheme);
+  </script>
+</body>
+</html>

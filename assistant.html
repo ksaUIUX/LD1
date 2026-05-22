@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant | ALDiwan Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#7489aa;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#597aaa; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+            <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="discover.html">Marketplace</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" onclick="location.href='signup.html#login'">Log in</button></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+          <li><button class="btn btn-primary" onclick="location.href='signup.html'">Join</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" style="max-width:1280px;">
+    <section class="hero" style="grid-template-columns:1fr; padding:20px 0 12px;">
+      <div class="soft-card center" style="padding:18px 20px;">
+        <div class="badge" style="background:rgba(73,139,196,0.16); border:none; color:#1c4d8d;">AI-Powered</div>
+        <h1 style="margin-top:12px;">Your Intelligent Assistant</h1>
+        <p class="muted" style="max-width:720px;">Meet your AI concierge that keeps notes, schedules meetings, and answers questions�so you can focus on closing the right deals.</p>
+      </div>
+    </section>
+
+    <section class="grid-two" style="gap:14px;">
+      <div class="soft-card" style="padding:0;">
+        <div class="soft-head">
+          <button class="link-btn" onclick="history.back()">← Back</button>
+          <h3>Notes</h3>
+          <span></span>
+        </div>
+        <div class="notes-area">
+          <textarea id="notes" class="notes-input" placeholder="Start typing your notes here... The AI assistant can help you organize and summarize them."></textarea>
+        </div>
+        <div class="soft-body center" style="padding:24px;">
+          <h4 style="margin:0 0 10px;">AI Voice Chat</h4>
+          <div class="bubble-cluster">
+            <span class="dot blue"></span><span class="dot teal"></span><span class="dot purple"></span><span class="dot pink"></span>
+          </div>
+          <button class="voice-btn">🎙️ Tap to start voice chat</button>
+        </div>
+      </div>
+
+      <div class="soft-card" style="padding:0;">
+        <div class="soft-head">
+          <h3>Meetings</h3>
+          <button class="btn btn-primary" style="padding:9px 14px;" onclick="bookSlot()">New Meeting</button>
+        </div>
+        <div class="meeting-box center">
+          <div class="meeting-icon">📹</div>
+          <p class="muted" style="margin:8px 0 14px;">No active meeting</p>
+          <button class="btn btn-primary" onclick="bookSlot()">Start Meeting</button>
+        </div>
+
+        <div class="calendar-wrap">
+          <h4 style="margin:0 0 10px;">Calendar</h4>
+          <div class="calendar">
+            <div class="cal-head">
+              <button class="cal-nav">�</button>
+              <strong>March 2026</strong>
+              <button class="cal-nav">�</button>
+            </div>
+            <div class="cal-grid">
+              <span class="cal-day muted">Su</span><span class="cal-day muted">Mo</span><span class="cal-day muted">Tu</span><span class="cal-day muted">We</span><span class="cal-day muted">Th</span><span class="cal-day muted">Fr</span><span class="cal-day muted">Sa</span>
+              <span></span><span></span><span class="cal-cell">1</span><span class="cal-cell">2</span><span class="cal-cell">3</span><span class="cal-cell">4</span><span class="cal-cell">5</span>
+              <span class="cal-cell active">8</span><span class="cal-cell">9</span><span class="cal-cell">10</span><span class="cal-cell">11</span><span class="cal-cell">12</span><span class="cal-cell">13</span><span class="cal-cell">14</span>
+              <span class="cal-cell">15</span><span class="cal-cell">16</span><span class="cal-cell">17</span><span class="cal-cell">18</span><span class="cal-cell">19</span><span class="cal-cell">20</span><span class="cal-cell">21</span>
+              <span class="cal-cell">22</span><span class="cal-cell">23</span><span class="cal-cell">24</span><span class="cal-cell">25</span><span class="cal-cell">26</span><span class="cal-cell">27</span><span class="cal-cell">28</span>
+              <span class="cal-cell">29</span><span class="cal-cell">30</span><span class="cal-cell">31</span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="agenda">
+            <h4 style="margin:14px 0 8px;">Sunday, March 8</h4>
+            <div class="pill-card">
+              <strong>Investor Call</strong>
+              <span class="muted">10:00 AM</span>
+            </div>
+            <div class="pill-card">
+              <strong>Portfolio Review</strong>
+              <span class="muted">2:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-card" style="margin-top:18px;">
+      <div class="soft-head">
+        <h3>Chat</h3>
+        <div class="actions">
+          <button class="btn" onclick="preset('Schedule a call with Rimal Pay on Tuesday at 4pm AST')">Schedule</button>
+          <button class="btn" onclick="preset('Summarize my last three founder calls')">Summarize</button>
+        </div>
+      </div>
+      <div id="chat-window" class="chat-window"></div>
+      <div class="chat-input-row">
+        <input id="chat-input" placeholder="Ask me anything... (e.g., 'Book a 30 min with Sara on Thu')" onkeydown="if(event.key==='Enter'){sendChat();}">
+        <button class="btn btn-primary" onclick="sendChat()">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="panel" id="confirm-panel">
+    <button class="close" onclick="closePanel('confirm-panel')">✕</button>
+    <h3>Booking created</h3>
+    <p id="confirm-text" style="color:#5f78a1;"></p>
+    <div class="divider"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closePanel('confirm-panel')">Close</button>
+  </div>
+
+  <script>
+    const chatWindow = document.getElementById('chat-window');
+    const messages = [
+      {role:'system', text:'I can book meetings, take notes, and answer your fundraising questions.'},
+      {role:'ai', text:'Try: "Schedule 30 mins with Leena tomorrow, include my deck" or "Summarize today\'s calls."'}
+    ];
+
+    function renderChat() {
+      chatWindow.innerHTML = '';
+      messages.forEach(m => {
+        const bubble = document.createElement('div');
+        bubble.className = 'soft-bubble';
+        bubble.innerHTML = `<small class="muted">${m.role === 'user' ? 'You' : 'AI Concierge'}</small><div>${m.text}</div>`;
+        chatWindow.appendChild(bubble);
+      });
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if(!text) return;
+      messages.push({role:'user', text});
+      messages.push({role:'ai', text: fakeAI(text)});
+      input.value='';
+      renderChat();
+    }
+
+    function fakeAI(text) {
+      if(text.toLowerCase().includes('schedule') || text.toLowerCase().includes('book')) {
+        return 'I can place holds on mutual availability and send a secure video link. Confirm day/time and attendee?';
+      }
+      if(text.toLowerCase().includes('note')) {
+        return 'Saving this note and syncing to your meeting record.';
+      }
+      if(text.toLowerCase().includes('summary')) {
+        return 'Here is a quick summary placeholder. (Wire up to your real notes endpoint.)';
+      }
+      return 'Got it. I will handle that�this is a placeholder response you can connect to your backend.';
+    }
+
+    function preset(text) {
+      document.getElementById('chat-input').value = text;
+      sendChat();
+    }
+
+    function bookSlot() {
+      const who = document.getElementById('who') ? document.getElementById('who').value : 'Requested contact';
+      const day = document.getElementById('day') ? document.getElementById('day').value : 'Sunday';
+      const time = document.getElementById('time') ? document.getElementById('time').value : '10:00';
+      const agenda = document.getElementById('agenda') ? (document.getElementById('agenda').value || 'General intro') : 'General intro';
+      const msg = `Booked request: ${who} on ${day} at ${time} AST. Agenda: ${agenda}. Calendar + secure link will be sent.`;
+      document.getElementById('confirm-text').textContent = msg;
+      openPanel('confirm-panel');
+      messages.push({role:'user', text:`Book ${who} on ${day} at ${time}`});
+      messages.push({role:'ai', text:'Request placed. I will send invites once confirmed.'});
+      renderChat();
+    }
+
+    function saveNote() {
+      const note = document.getElementById('notes').value;
+      if(!note.trim()) return;
+      messages.push({role:'ai', text:'Noted. I will attach this to your next meeting record.'});
+      renderChat();
+    }
+
+    function openPanel(id) { document.getElementById(id).classList.add('active'); }
+    function closePanel(id) { document.getElementById(id).classList.remove('active'); }
+
+    renderChat();
+
+    // THEME SWITCHER
+    const themes = {
+      diwan: {
+        name: 'Diwan Blue',
+        values: {
+          '--navy': '#0f2b54',
+          '--midnight': '#0a152a',
+          '--ink': '#07101f',
+          '--accent': '#1c4d8d',
+          '--accent-light': '#498bc4',
+          '--frost': 'rgba(255,255,255,0.05)',
+          '--frost-strong': 'rgba(255,255,255,0.1)',
+          '--stroke': 'rgba(255,255,255,0.14)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))',
+          '--badge-gradient': 'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'
+        }
+      },
+      legacy: {
+        name: 'Legacy Midnight',
+        values: {
+          '--navy': '#0b1d33',
+          '--midnight': '#0a0f1c',
+          '--ink': '#0c1524',
+          '--accent': '#0f8b4c',
+          '--accent-light': '#0c713c',
+          '--frost': 'rgba(255,255,255,0.04)',
+          '--frost-strong': 'rgba(255,255,255,0.08)',
+          '--stroke': 'rgba(255,255,255,0.12)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))',
+          '--badge-gradient': 'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'
+        }
+      }   };
+    let themeOrder = ['diwan', 'legacy'];
+    let currentTheme = 'diwan';
+    function applyTheme(key) {
+      const t = themes[key];
+      if (!t) return;
+      Object.entries(t.values).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      currentTheme = key;
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = t.name;
+    }
+    function cycleTheme() {
+      const idx = themeOrder.indexOf(currentTheme);
+      const next = themeOrder[(idx + 1) % themeOrder.length];
+      applyTheme(next);
+    }
+    applyTheme(currentTheme);
+  </script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALDiwan Capital | Digital Investment Majlis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#9eb3d4;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#6f85a7; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="discover.html">Marketplace</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+          <li><button class="btn btn-primary" onclick="location.href='signup.html'">Join the Circle</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Where founders meet capital in one curated, AI-powered majlis.</h1>
+        <p class="punch">Show your venture like a Shark Tank session. Investors see verified traction, AI diligence, and can book you instantly. Private, efficient, and built with a Saudi-first lens.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="location.href='discover.html'">Explore Deals</button>
+          <button class="btn btn-ghost" onclick="location.href='networking.html'">Book a Session</button>
+          <button class="btn" onclick="location.href='assistant.html'">Ask the AI</button>
+        </div>
+        <div class="metric-bar">
+          <div class="metric">
+            <span>Live mandates</span>
+            <strong>48</strong>
+          </div>
+          <div class="metric">
+            <span>Avg. response</span>
+            <strong>3.6 hrs</strong>
+          </div>
+          <div class="metric">
+            <span>Verified investors</span>
+            <strong>320</strong>
+          </div>
+        </div>
+        <div class="chip-row">
+          <div class="chip">AI Match Score</div>
+          <div class="chip">Shariah-ready filters</div>
+          <div class="chip">Secure Data Rooms</div>
+          <div class="chip">Timezone-smart scheduling</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Today’s highlighted rounds</h3>
+        <div id="highlight-deals" class="card-grid" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="section-head">
+        <div>
+          <h2>Founder</h2>
+          <p>Meet the mind behind ALDiwan Capital.</p>
+        </div>
+        <button class="btn" onclick="location.href='about.html#founder-full'">Read full story</button>
+      </div>
+      <div class="card" style="display:flex; gap:16px; align-items:flex-start;">
+        <div class="avatar">LA</div>
+        <div>
+          <h3>Linda Fahad Alhadyan</h3>
+          <p style="color:#9eb3d4; max-width:720px;">Founder of PitchSphere and ALDiwan Capital. With a background in Economics and a passion for entrepreneurship and technology, Linda builds AI-powered tools that make startup fundraising accessible, efficient, and transparent—connecting founders and investors through modern digital pitching.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <div>
+          <h2>How it works</h2>
+          <p>Three steps to keep fundraising elegant and efficient.</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="badge">01</div>
+          <h3>Profile & verify</h3>
+          <p>Founders upload deck, metrics, and video pitch. Investors verify accreditation and thesis.</p>
+          <div class="tag-row"><span class="tag">ID-verified</span><span class="tag">SOC2-ready</span></div>
+        </div>
+        <div class="card">
+          <div class="badge">02</div>
+          <h3>AI matching</h3>
+          <p>Our scoring aligns sector, stage, check size, and momentum to surface a ranked pipeline.</p>
+          <div class="tag-row"><span class="tag">0–100 score</span><span class="tag">Risk flags</span></div>
+        </div>
+        <div class="card">
+          <div class="badge">03</div>
+          <h3>Book the majlis</h3>
+          <p>Schedule with decision-makers across time zones. NDAs optional, decks watermarked.</p>
+          <div class="tag-row"><span class="tag">Calendar sync</span><span class="tag">Secure links</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" style="margin-top:80px;">
+      <div class="hero-card">
+        <h2>Ready to enter the circle?</h2>
+        <p class="punch">Join ALDiwan Capital to access curated deal rooms, verified mentors, and the AI assistant that books meetings and takes notes for you.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="location.href='signup.html'">Request access</button>
+          <button class="btn" onclick="location.href='assistant.html'">Meet the AI</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="brand" style="gap:8px;">
+        <div class="brand-badge" style="width:30px; height:30px; font-size:12px;">DI</div>
+        <strong>ALDiwan Capital</strong>
+      </div>
+      <div style="margin-top:8px;">Made for founders and investors across the Kingdom and beyond.</div>
+    </div>
+  </main>
+
+  <div class="panel" id="deal-panel">
+    <button class="close" onclick="closePanel()">✕</button>
+    <div id="deal-content"></div>
+  </div>
+  <script>
+    const startups = [
+      { name: 'Rimal Pay', sector: 'Fintech', stage: 'Seed', geo: 'KSA', ask: 2, score: 92, summary: 'Cross-border B2B payments with Shariah-ready rails.', risk: 'Reg approvals in 2 markets', analysis:'Strong team from Mada/Banks; low churn beta (1.8%).' },
+      { name: 'Nour Grid', sector: 'Climate', stage: 'Series A', geo: 'GCC', ask: 8, score: 88, summary: 'AI for microgrid optimization across logistics parks.', risk: 'Hardware lead times', analysis:'LOIs with port operators; payback <14 months.' },
+      { name: 'Saha AI', sector: 'AI', stage: 'Seed', geo: 'KSA', ask: 1, score: 85, summary: 'Arabic-first clinical coding copilot reducing claim denials.', risk: 'Hospital procurement cycles', analysis:'21% reduction in resubmissions; pilots live.' }
+    ];
+
+    const highlight = document.getElementById('highlight-deals');
+    function renderHighlight() {
+      highlight.innerHTML = '';
+      startups.forEach((s, idx) => {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.style.padding = '14px';
+        c.innerHTML = `
+          <div class="badge">${s.stage}</div>
+          <strong>${s.name}</strong>
+          <small style="color:#9eb3d4;">${s.summary}</small>
+          <div class="tag-row" style="margin-top:6px;">
+            <span class="tag">Ask $${s.ask}M</span>
+            <span class="tag">Match ${s.score}%</span>
+          </div>
+          <button class="btn" style="margin-top:8px;" onclick="openDeal(${idx})">Open</button>
+        `;
+        highlight.appendChild(c);
+      });
+    }
+
+    function openDeal(idx) {
+      const s = startups[idx];
+      document.getElementById('deal-content').innerHTML = `
+        <div class="badge">${s.stage} · ${s.sector}</div>
+        <h3>${s.name}</h3>
+        <small>${s.geo} · Ask $${s.ask}M · Match ${s.score}%</small>
+        <div class="divider"></div>
+        <p style="color:#c6d6f3;">${s.summary}</p>
+        <h4>AI analysis</h4>
+        <p style="color:#9eb3d4;">${s.analysis}</p>
+        <h4>Risk notes</h4>
+        <p style="color:#cfa77d;">${s.risk}</p>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="location.href='discover.html'">Enter data room</button>
+          <button class="btn" onclick="location.href='networking.html'">Book founder</button>
+        </div>
+      `;
+      document.getElementById('deal-panel').classList.add('active');
+    }
+    function closePanel() { document.getElementById('deal-panel').classList.remove('active'); }
+    renderHighlight();
+
+    const themes = {
+      diwan: {
+        name: 'Diwan Blue',
+        values: {
+          '--navy': '#0f2b54',
+          '--midnight': '#0a152a',
+          '--ink': '#07101f',
+          '--accent': '#1c4d8d',
+          '--accent-light': '#498bc4',
+          '--frost': 'rgba(255,255,255,0.05)',
+          '--frost-strong': 'rgba(255,255,255,0.1)',
+          '--stroke': 'rgba(255,255,255,0.14)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))',
+          '--badge-gradient': 'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'
+        }
+      },
+      legacy: {
+        name: 'Legacy Midnight',
+        values: {
+          '--navy': '#0b1d33',
+          '--midnight': '#0a0f1c',
+          '--ink': '#0c1524',
+          '--accent': '#0f8b4c',
+          '--accent-light': '#0c713c',
+          '--frost': 'rgba(255,255,255,0.04)',
+          '--frost-strong': 'rgba(255,255,255,0.08)',
+          '--stroke': 'rgba(255,255,255,0.12)',
+          '--page-bg': 'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)',
+          '--card-gradient': 'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))',
+          '--badge-gradient': 'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'
+        }
+      }  };
+    let themeOrder = ['diwan', 'legacy'];
+    let currentTheme = 'diwan';
+    function applyTheme(key) {
+      const t = themes[key];
+      if (!t) return;
+      Object.entries(t.values).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      currentTheme = key;
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = t.name;
+    }
+    function cycleTheme() {
+      const idx = themeOrder.indexOf(currentTheme);
+      const next = themeOrder[(idx + 1) % themeOrder.length];
+      applyTheme(next);
+    }
+    applyTheme(currentTheme);
+  </script>
+</body>
+</html>

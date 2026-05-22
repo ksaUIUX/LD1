@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover | ALDiwan Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+          <div style="font-size:14px; color:#9eb3d4;">ALDiwan Capital</div>
+          <div style="font-size:12px; color:#6f85a7; text-transform:uppercase; letter-spacing:0.16em;">Digital Majlis</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="networking.html">Networking</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><button class="btn" id="theme-btn" onclick="cycleTheme()">Theme</button></li>
+          <li><button class="btn btn-primary" onclick="location.href='signup.html'">Join</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" style="max-width:1280px;">
+    <div class="section-head" style="margin-top:10px;">
+      <div>
+        <h1>Marketplace</h1>
+        <p>Tap “View Analysis” to open the investment deep dive.</p>
+      </div>
+      <div class="filter-row">
+        <div class="pill-nav" id="sector-pills"></div>
+        <select class="select" id="sortSelect" onchange="renderListings()">
+          <option value="score">Sort: Match score</option>
+          <option value="ask">Sort: Raise size</option>
+          <option value="alpha">Sort: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stat-row" id="market-stats"></div>
+
+    <div class="listing-grid" id="listing-grid"></div>
+  </main>
+
+  <script>
+    const listings = [
+      { title:'Premium Office Tower', sector:'Commercial Real Estate', desc:'Class A office building with 250,000 sq ft, fully leased to Fortune 500 tenants.', location:'Manhattan, New York', price:'$45M', status:'Active', tags:['Prime Location','High Occupancy','Modern Amenities'], score:92, ask:45 },
+      { title:'Tech Startup Portfolio', sector:'Private Equity', desc:'Series B stage SaaS companies with proven revenue growth and strong market fit.', location:'San Francisco, CA', price:'$12M', status:'Active', tags:['High Growth','Recurring Revenue','Experienced Team'], score:88, ask:12 },
+      { title:'Industrial Warehouse Complex', sector:'Commercial Real Estate', desc:'Modern logistics facility with 400,000 sq ft, strategic highway access.', location:'Dallas, Texas', price:'$28M', status:'Active', tags:['E-commerce Ready','Long-term Lease','Expansion Potential'], score:86, ask:28 },
+      { title:'Healthcare Services Group', sector:'Private Equity', desc:'Growing network of outpatient clinics with strong EBITDA.', location:'Atlanta, GA', price:'$18M', status:'Featured', tags:['Defensive','Multi-location','Insurance Partnerships'], score:84, ask:18 },
+      { title:'Luxury Residential Development', sector:'Real Estate Development', desc:'Waterfront condo project, 85% pre-sold, completion in 12 months.', location:'Dubai, UAE', price:'$60M', status:'Active', tags:['Pre-sold','Waterfront','Tier-1 Developer'], score:80, ask:60 },
+      { title:'Renewable Energy Portfolio', sector:'Infrastructure Investment', desc:'Solar and wind farms with 25-year power purchase agreements.', location:'Riyadh, KSA', price:'$52M', status:'Active', tags:['Long PPA','Stable Yield','Green Finance'], score:85, ask:52 },
+      { title:'AI Logistics Platform', sector:'Private Equity', desc:'Orchestrating freight with predictive routing across MENA.', location:'Dubai, UAE', price:'$22M', status:'Active', tags:['AI','Logistics','Recurring Revenue'], score:90, ask:22 },
+      { title:'Data Center REIT', sector:'Commercial Real Estate', desc:'Tier III data centers anchored by hyperscale tenants.', location:'Frankfurt, DE', price:'$75M', status:'Featured', tags:['Long Leases','Mission Critical','Expansion Ready'], score:91, ask:75 },
+      { title:'AgriTech Controlled Farms', sector:'Infrastructure Investment', desc:'Vertical farms supplying GCC retailers with 60% less water.', location:'Abu Dhabi, UAE', price:'$19M', status:'Active', tags:['Sustainability','Food Security','Water Efficient'], score:83, ask:19 }
+    ];
+
+    const sectors = ['All','Commercial Real Estate','Private Equity','Real Estate Development','Infrastructure Investment'];
+    const pills = document.getElementById('sector-pills');
+    sectors.forEach((s,i)=>{
+      const pill=document.createElement('div'); pill.className='pill'+(i===0?' active':''); pill.textContent=s; pill.dataset.sector=s; pill.onclick=()=>{document.querySelectorAll('#sector-pills .pill').forEach(p=>p.classList.remove('active')); pill.classList.add('active'); renderListings();}; pills.appendChild(pill);
+    });
+
+    function renderStats(list){
+      const wrap=document.getElementById('market-stats');
+      const avgScore = Math.round(list.reduce((a,b)=>a+b.score,0)/list.length);
+      const avgAsk = list.reduce((a,b)=>a+b.ask,0)/list.length;
+      wrap.innerHTML = `
+        <div class="stat-card"><div class="label">Live opportunities</div><div class="value">${list.length}</div></div>
+        <div class="stat-card"><div class="label">Average match</div><div class="value">${avgScore}%</div></div>
+        <div class="stat-card"><div class="label">Average raise</div><div class="value">$${avgAsk.toFixed(1)}M</div></div>
+        <div class="stat-card"><div class="label">New this week</div><div class="value">3</div></div>`;
+    }
+
+    function renderListings(){
+      const sector = document.querySelector('#sector-pills .active').dataset.sector;
+      const sort = document.getElementById('sortSelect').value;
+      let list = listings.filter(l => sector==='All' || l.sector===sector);
+      if(sort==='score') list=list.sort((a,b)=>b.score-a.score);
+      if(sort==='ask') list=list.sort((a,b)=>a.ask-b.ask);
+      if(sort==='alpha') list=list.sort((a,b)=>a.title.localeCompare(b.title));
+      const grid=document.getElementById('listing-grid'); grid.innerHTML='';
+      list.forEach(item=>{
+        const card=document.createElement('div'); card.className='listing-card';
+        card.innerHTML=`
+          <div>${item.status==='Featured' ? '<span class="badge-featured">Featured</span>' : '<span class="badge-active">Active</span>'}</div>
+          <div class="listing-title">${item.title}</div>
+          <div class="listing-sub">${item.sector}</div>
+          <div class="listing-desc">${item.desc}</div>
+          <div class="listing-meta">📍 ${item.location}</div>
+          <div class="listing-price">${item.price} · Match ${item.score}%</div>
+          <div class="tag-row" style="flex-wrap:wrap; gap:8px;">
+            ${item.tags.map(t=>`<span class="tag-chip">${t}</span>`).join('')}
+          </div>
+          <button class="cta-wide" onclick="location.href='analysis.html'">View Analysis</button>
+        `;
+        grid.appendChild(card);
+      });
+      renderStats(list);
+    }
+
+    // THEME SWITCHER
+    const themes = {
+      diwan: { name: 'Diwan Blue', values:{'--navy':'#0f2b54','--midnight':'#0a152a','--ink':'#07101f','--accent':'#1c4d8d','--accent-light':'#498bc4','--frost':'rgba(255,255,255,0.05)','--frost-strong':'rgba(255,255,255,0.1)','--stroke':'rgba(255,255,255,0.14)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #12315e 0%, #0a152a 60%)','--card-gradient':'linear-gradient(180deg, rgba(18, 47, 92, 0.9), rgba(10, 21, 42, 0.92))','--badge-gradient':'conic-gradient(from 210deg, #1c4d8d, #0f2b54 45%, #0a152a 80%, #1c4d8d)'}},
+      legacy: { name: 'Legacy Midnight', values:{'--navy':'#0b1d33','--midnight':'#0a0f1c','--ink':'#0c1524','--accent':'#0f8b4c','--accent-light':'#0c713c','--frost':'rgba(255,255,255,0.04)','--frost-strong':'rgba(255,255,255,0.08)','--stroke':'rgba(255,255,255,0.12)','--page-bg':'radial-gradient(120% 140% at 20% 0%, #102239 0%, #050b14 60%)','--card-gradient':'linear-gradient(180deg, rgba(17, 34, 56, 0.9), rgba(7, 12, 20, 0.9))','--badge-gradient':'conic-gradient(from 220deg, #0f8b4c, #0b1d33 40%, #060a12 75%, #0f8b4c)'}}
+    };
+    let themeOrder = ['diwan','legacy'];
+    let currentTheme = 'diwan';
+    function applyTheme(key){ const t=themes[key]; if(!t) return; Object.entries(t.values).forEach(([k,v])=>document.documentElement.style.setProperty(k,v)); const btn=document.getElementById('theme-btn'); if(btn) btn.textContent=t.name; currentTheme=key; }
+    function cycleTheme(){ const idx=themeOrder.indexOf(currentTheme); const next=themeOrder[(idx+1)%themeOrder.length]; applyTheme(next);} applyTheme(currentTheme);
+
+    renderListings();
+  </script>
+</body>
+</html>
